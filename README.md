@@ -1,5 +1,7 @@
 # Pairwise Shared Randomness in Matching Pennies: The Even Optimum and an Odd Counterexample
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133650.svg)](https://doi.org/10.5281/zenodo.25133650)
+
 [Read the preprint](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean proofs](lean) · [Exact checks](verification)
 
 **Conjecture 36 is false.** In [Brice, Henzinger and Thejaswini, LICS 2026, §6](https://doi.org/10.4230/LIPIcs.LICS.2026.23), a team sees one independent uniform die per pair of players. Each teammate sees only its incident dice. The opponent sees the strategy and chooses which of the two unanimous outcomes pays. This is Conjecture 32 in [arXiv v2](https://arxiv.org/abs/2601.18303v2).

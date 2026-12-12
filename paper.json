@@ -15,5 +15,6 @@
   "tex": "paper/main.tex",
   "abstract": "We resolve LICS 2026 Conjecture 36 as a true even-size formula and a false odd-size formula. An exact five-player strategy strictly beats the proposed odd value, and fair pairs extend the counterexample to every odd size at least five. This does not determine the true odd optima.",
   "verification": "16 Lean 4.33.1 modules with 50 standard-only axiom probes. Independently verified exact probability enumeration and warning-strict cold replay.",
-  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+  "doi": "10.5281/zenodo.25133650"
 }
