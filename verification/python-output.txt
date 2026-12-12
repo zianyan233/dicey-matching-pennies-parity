@@ -1,0 +1,12 @@
+K5: edges = 10; active = 4; cells = 16; common denominator = 35608000
+Counts by number of H from 0 to 5: [4952038, 7797153, 5080516, 12826255, 0, 4952038]
+Worst-case success: 2476019/17804000
+r = 1389/4000 and f(r) = 7826869/64000000000
+Published beta/2 is strictly below 17800025131/128000000000
+Certified strict improvement exceeds 4696141919/569728000000000
+K5 cells 1024 mass 1
+0 to 5 heads: 2476019/17804000, 7797153/35608000, 1270129/8902000, 2565251/7121600, 0, 2476019/17804000
+strict lower bound on excess: 4696141919/569728000000000
+Cube family pairs: 65536 away: 743 wide: 24
+Exact weighted checks: 92875 on 125 laws
+PASS: two K5 evaluations and all pairs of binary-cube families.

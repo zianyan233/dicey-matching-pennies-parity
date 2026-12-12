@@ -1,0 +1,51 @@
+{
+  "status": "SOLVED",
+  "verdict": "DISPROVED",
+  "headline": "Conjecture 36 holds for even team sizes and three players, and fails at every odd size at least five.",
+  "source": "https://doi.org/10.4230/LIPIcs.LICS.2026.23",
+  "theorems": [
+    "Dicey.refutation",
+    "Dicey.odd",
+    "Dicey.even",
+    "Dicey.triangle_exact"
+  ],
+  "scope": "The value for odd n ≥ 5 is bounded from below, not determined exactly. The completed-measure extension is a prose argument. The n = 3 value was already known.",
+  "lean_files": [
+    "lean/Dice.lean",
+    "lean/OddSupport.lean",
+    "lean/OddProb.lean",
+    "lean/Threshold.lean",
+    "lean/Odd.lean",
+    "lean/ReadTwo.lean",
+    "lean/Finner.lean",
+    "lean/Even.lean",
+    "lean/Compress.lean",
+    "lean/Slice.lean",
+    "lean/Corners.lean",
+    "lean/TriangleBound.lean",
+    "lean/Mass.lean",
+    "lean/Stripes.lean",
+    "lean/Triangle.lean",
+    "lean/Final.lean"
+  ],
+  "verify_cmd": [
+    "sha256sum -c SHA256SUMS",
+    "bash verification/python.sh",
+    "(cd lean && lake exe cache get $(awk '/^import Mathlib[.]/{print $2}' *.lean | sort -u) && lake build)",
+    "bash verification/lean.sh"
+  ],
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "reports": 50,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "python_exit": 0,
+  "lean_exit": 0,
+  "replay_paths": [
+    "verification/python-output.txt",
+    "verification/lean-output.txt"
+  ]
+}

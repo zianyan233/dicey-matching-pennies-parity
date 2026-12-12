@@ -1,0 +1,14 @@
+{
+  "title": "Pairwise Shared Randomness in Matching Pennies: The Even Optimum and an Odd Counterexample",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>We resolve LICS 2026 Conjecture 36 as a true even-size formula and a false odd-size formula. An exact five-player strategy strictly beats the proposed odd value, and fair pairs extend the counterexample to every odd size at least five. This does not determine the true odd optima.</p><p>16 Lean 4.33.1 modules with 50 standard-only axiom probes. Independently verified exact probability enumeration and warning-strict cold replay.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "version": "1.0.0"
+}

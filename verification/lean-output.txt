@@ -1,0 +1,69 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Dice
+'Dicey.die_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.die_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.Network.picks' depends on axioms: [Classical.choice]
+'Dicey.box_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddSupport
+'Dicey.pickOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.legalOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.rect_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddProb
+'Dicey.heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Threshold
+'Dicey.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.beats' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Odd
+'Dicey.people' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadTwo
+'Dicey.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finner
+'Dicey.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.by_dice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.read_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Even
+'Dicey.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.pair_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compress
+'Dicey.two_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slice
+'Dicey.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Corners
+'Dicey.cage_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TriangleBound
+'Dicey.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.singleton_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mass
+'Dicey.far_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stripes
+'Dicey.stripe_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Triangle
+'Dicey.reduce_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.triangle_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Final
+'Dicey.one_die' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.wire_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicey.triangle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 16 modules; 50 axiom reports; fresh local objects.

@@ -1,0 +1,13 @@
+name = "dicey_parity"
+version = "1.0.0"
+defaultTargets = ["DiceyParity"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "DiceyParity"
+roots = ["Dice","OddSupport","OddProb","Threshold","Odd","ReadTwo","Finner","Even","Compress","Slice","Corners","TriangleBound","Mass","Stripes","Triangle","Final"]
+leanOptions = {warningAsError = true}

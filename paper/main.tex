@@ -1,0 +1,245 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm,headheight=13pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F5B}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Pairwise Shared Randomness in Matching Pennies: The Even Optimum and an Odd Counterexample},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.09}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\fref}[2]{\href{#1}{#2}}
+\newcommand{\sct}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Pairwise shared randomness in matching pennies}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Games and probability\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11pt}{13.8pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 13 December 2026}\par
+\vspace{5pt}
+{\huge\color{ink}\bfseries Pairwise Shared Randomness in\\[4pt]Matching Pennies: The Even Optimum\\[4pt]and an Odd Counterexample}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
+
+\lead{Abstract.} In clique matching pennies, each pair of teammates shares an independent random source. Their common opponent chooses which of two unanimous outcomes is rewarded. Brice, Henzinger and Thejaswini conjectured that one should form fair pairs, with a separately balanced triangle when the team size is odd. We prove the even case and disprove the odd case at every size at least five. At five players, a rational change to just two thresholds gives both unanimous outcomes probability \(2476019/17804000\), strictly more than the conjectured value. The source graph and even the list of dice used are unchanged. We also give a solver-free proof of the known three-player optimum, using a two-point reduction and a separation argument on the binary cube. The main statements are verified in Lean~4.
+
+\sct{1}{The question and its answer}
+There are \(n\) teammates. For each edge \(e\) of the complete graph on these players there is one independent uniform roll \(U_e\in[0,1]\). Each endpoint, and nobody else, sees that roll. Each player chooses Heads or Tails by a deterministic function of the incident rolls. A further player, the Devil, knows the team's strategy but sees no rolls. The team wins precisely when all choices, including the Devil's, agree \cite[Definitions 2, 3, 5 and \S6]{bht}.
+
+Write \(h\) and \(t\) for the probabilities that the teammates all play Heads or all play Tails, respectively. The Devil can select either payoff. The team therefore maximizes \(\min(h,t)\), not \(h+t\). Denote the supremum by \(v_n\). We use Borel rules; \S6 explains why the upper bounds also hold if only the two winning events are Lebesgue measurable.
+
+Define
+\[
+ f(x)=x^3-3x+1,\qquad f(\alpha)=0,\quad 0\le\alpha\le1,\qquad
+ \beta=3\alpha^2-2\alpha^3=(1-\alpha)^3 .
+\]
+The root is unique since \(f\) decreases strictly from \(1\) to \(-1\) on this interval. These are the exact constants from \cite[\S3.1]{bht}. The conjectured value is
+\[
+ c_n=\begin{cases}
+  2^{-n/2},& n\text{ even},\\
+  \beta\,2^{-(n-3)/2},& n\text{ odd},\ n\ge3.
+ \end{cases}
+\]
+
+\lead{Theorem 1.} For \(n\ge2\), we have \(v_n=c_n\) if and only if \(n\) is even or \(n=3\).
+For each \(k\ge0\),
+\[
+ v_{5+2k}\ \ge\ \frac{2476019}{17804000}\,2^{-k}
+ \ >\ \frac{\beta}{2}\,2^{-k}=c_{5+2k}.
+\]
+Thus Conjecture~36 of \cite{bht} is false. This answers its optimality question; it does not determine the exact \(v_n\) at odd sizes \(n\ge5\). A lone teammate has no die and value zero; the proposed triangle construction starts at three players.
+
+\newpage
+\sct{2}{Why balancing each block separately fails}
+\lead{A triangle.} On vertices \(1,2,3\), fix \(x\in[0,1]\). Each player says Heads if and only if both of their triangle rolls exceed \(x\). The three players are unanimously Heads exactly when all three rolls exceed \(x\). They are unanimously Tails exactly when at most one roll exceeds \(x\): any two edges of the triangle share a vertex. The two probabilities are therefore
+\[
+ H(x)=(1-x)^3,\qquad
+ T(x)=x^3+3x^2(1-x)=3x^2-2x^3.
+\]
+At \(x=\alpha\), both probabilities equal \(\beta\). This is the published triangle strategy \cite[Lemma~7]{bht}.
+
+\lead{A correcting pair.} Suppose one block of players has outcome probabilities \(H,T>0\). Give a new pair the rule to say Heads together if their shared die is at most \(p\), and Tails together otherwise. Ignore every edge between the blocks. By independence the resulting probabilities are \(pH\) and \((1-p)T\). One increases and the other decreases in \(p\); hence
+\[
+ \max_{0\le p\le1}\min\{pH,(1-p)T\}
+     =\frac{HT}{H+T},\qquad p=\frac{T}{H+T}.\tag{1}
+\]
+The relevant objective for the first block is no longer \(\min(H,T)\).
+
+For the triangle, let \(W(x)\) denote (1) with \(H=H(x),T=T(x)\). The separately balanced strategy uses \(W(\alpha)=\beta/2\). But
+\[
+ W'(\alpha)=\frac{H'(\alpha)+T'(\alpha)}4
+     =\frac{3(1-\alpha)(3\alpha-1)}4>0,
+\]
+since \(f(1/3)=1/27>0\) and \(\alpha<1\). A joint improvement is thus possible even if no player uses an additional die.
+
+\lead{An exact witness.} Choose \(x=7/20\) and \(p=2254/4451\). The three triangle dice and the pair die \(U_{\{4,5\}}\) are the only active dice of the ten. For this choice,
+\[
+ H=\frac{2197}{8000},\qquad T=\frac{2254}{8000},\qquad
+ pH=(1-p)T=\frac{2476019}{17804000}=:w .
+\]
+No rounded root is needed. Set \(r=1389/4000\). Direct arithmetic gives
+\[
+ f(r)=\frac{7826869}{64000000000}>0,\qquad
+ w-\frac{(1-r)^3}{2}=\frac{4696141919}{569728000000000}>0.
+\]
+Since \(r<\alpha\), we have \(w-\beta/2>w-(1-r)^3/2>0\). Appending \(k\) independent fair pairs multiplies both probabilities by \(2^{-k}\), proving the strict part of Theorem~1.\qend
+
+\lead{Comparison with the source.} The verification reported immediately before Conjecture~36 in \cite[p.~23:24]{bht} includes \(n=5,7\). The exact inequalities above contradict optimality at both sizes. They leave the three-player theorem of that paper intact and do not assume anything about its verification procedure.
+
+\newpage
+\sct{3}{A sharp upper bound for even teams}
+We give the read-twice case of Finner's inequality \cite{finner}. See also \cite[Eq.~(4)]{renou} for the network formulation. Only classical independent sources are needed here.
+
+\lead{Lemma 2.} Let \(G=(V,E)\) be any finite loopless graph, with an independent uniform roll for each edge. If \(F_i\) is a measurable function of the rolls incident to \(i\) with values in \([0,1]\), then
+\[
+ \EE\!\left[\prod_{i\in V} F_i\right]\ \le\
+ \prod_{i\in V}\left(\EE[F_i^2]\right)^{1/2}. \tag{2}
+\]
+
+\lead{Proof.} Fix a roll \(U_e\) shared by vertices \(j,k\), and hold all other rolls fixed. Let \(\EE_e\) integrate in this coordinate alone. In the product only \(F_j,F_k\) can vary, so Cauchy--Schwarz gives
+\[
+ \EE_e[F_jF_k]\le
+  \left(\EE_e[F_j^2]\right)^{1/2}\left(\EE_e[F_k^2]\right)^{1/2}.
+\]
+Replace the two factors by these root mean squares. Every other factor is its own root mean square in this coordinate. The new factors are measurable, lie in \([0,1]\), depend only on the remaining incident rolls, and preserve the integrals of their squares by Fubini's theorem. Repeating over the finitely many edges proves (2), since the final factors are constants.\qend
+
+For a strategy, write \(p_i\) for the probability that vertex \(i\) chooses Heads. Apply (2) first to the indicators of these events, then to their complements. This gives
+\[
+ h^2\le\prod_i p_i,\qquad t^2\le\prod_i(1-p_i).
+\]
+It follows that
+\[
+ \min(h,t)^4\le h^2 t^2\le\prod_i p_i(1-p_i)\le4^{-n},
+ \qquad\text{and hence}\qquad v_n\le 2^{-n/2}. \tag{3}
+\]
+In particular equality requires every player to have fair marginal and both unanimous events to have the same probability. Neither condition was assumed in deriving the upper bound.
+
+If \(n=2m\), choose a perfect matching. Each matched pair chooses Heads together if and only if its own edge roll is at most \(1/2\). These \(m\) binary decisions are independent, so \(h=t=2^{-m}\), attaining (3). This proves the even case of Theorem~1.\qend
+
+\lead{The remaining boundary.} For \(n=3\), inequality (3) is not sharp. The equality \(v_3=\beta\) was proved in \cite[Theorem~6]{bht}. We include a self-contained proof in the next two sections so that verification of the classification does not depend on an external solver. We need only preserve a hypothetical \emph{strict} improvement under compression. This is weaker than asking to preserve both probabilities exactly.
+
+\newpage
+\sct{4}{Compressing two winning probabilities}
+We first give a two-point replacement for a single roll. It does not require continuity, compactness of the image, or the existence of an optimal rule.
+
+\lead{Lemma 3.} Suppose \(F,G\) are integrable real functions of one uniform roll, with \(\EE F>b\) and \(\EE G>b\). There is a probability law on at most two points whose expectations of both \(F\) and \(G\) still exceed \(b\).
+
+\lead{Proof.} Put \(u=F-b\), \(v=G-b\), and \(A=\{u>0\}\). Both integrals are positive. A point where both functions are positive suffices, so assume \(v\le0\) on \(A\). Also \(u\le0\) on its complement \(B\).
+
+There must be \(x\in A\), \(y\in B\) with
+\[
+ u(x)v(y)>v(x)u(y). \tag{4}
+\]
+Indeed, write \(u_A=\int_Au\) and analogously for the three other restricted integrals. If (4) fails everywhere, integration on \(A\times B\) gives \(u_Av_B\le v_Au_B\). But then
+\[
+ 0<u_A(v_A+v_B)\le v_A(u_A+u_B)\le0,
+\]
+a contradiction because \(u_A>0\), \(v_A\le0\), and the two total integrals are positive.
+
+Since \(u(x)>0\) and \(v(x)u(y)\ge0\), condition (4) gives \(v(y)>0\). Put
+\[
+ D=u(x)-v(x)+v(y)-u(y),\qquad
+ \lambda=\frac{v(y)-u(y)}{D}.
+\]
+Then \(D>0\), \(0<\lambda<1\). With weights \(\lambda,1-\lambda\) at \(x,y\), the two expectations of \(u,v\) coincide and equal
+\[
+ \frac{u(x)v(y)-v(x)u(y)}{D}>0.
+\]
+Adding back \(b\) proves the result.\qend
+
+\lead{Application to the triangle.} Suppose the two unanimous events have probabilities strictly greater than \(\beta\). For each value of the first die, integrate their indicators over the remaining two dice. The resulting two measurable functions of the first die have expectations greater than \(\beta\). By Lemma~3 replace this die by a two-point law independent of the remaining dice, retaining both strict inequalities.
+
+Repeat for the second die, then the third, using the already modified laws of the other dice. Borel sections, Fubini's theorem and finite weighted sums justify each step. Thus the three coordinates can be encoded by independent, possibly biased bits. The original local functions are simply evaluated at the corresponding triples of rolls. Every player still sees only two coordinates. This strict-threshold argument parallels the slice reduction of \cite[Lemma~8]{bht} and is sufficient for an upper bound.
+
+\newpage
+\sct{5}{Opposite unanimous outcomes on the binary cube}
+Let \(A,B\subseteq\{0,1\}^3\) be the all-Heads and all-Tails cells, respectively. Every \(a\in A\), \(b\in B\) must have Hamming distance at least two. Otherwise one player sees exactly the same two rolls in both cells, yet would have to make opposite choices.
+
+\lead{Lemma 4.} For any two families with this cross-distance property, under any product measure on the three bits,
+\[
+ \min\{\PP(A),\PP(B)\}\le\beta .
+\]
+
+\lead{Proof.} The claim is immediate if either family is empty.
+
+\emph{A singleton.} Suppose \(A=\{a\}\). Write \(x,y,z\) for the three probabilities of matching the respective bits of \(a\), so \(\PP(A)=xyz\). If \(xyz>\beta=(1-\alpha)^3\), set \(s=(xyz)^{1/3}>1-\alpha\). Every member of \(B\) matches at most one bit of \(a\). By independence and the arithmetic--geometric mean inequality on \(xy,xz,yz\),
+\[
+ \PP(B)\le 1-xy-xz-yz+2xyz
+  \le 1-3s^2+2s^3
+  =3(1-s)^2-2(1-s)^3\le\beta.
+\]
+The last step uses monotonicity of \(3u^2-2u^3\) on \([0,1]\). The case of a singleton \(B\) follows by symmetry.
+
+\emph{Two nonsingletons.} Pick two distinct members of \(A\). By permuting coordinates and flipping bits we may write them as \(000\) and a word of weight \(1\), \(2\), or \(3\). The possibilities for all points of \(B\) are
+\[
+\begin{array}{c|c|c|c}
+ \text{second word}&100&110&111\\ \hline
+ \text{admissible points}&\{011,111\}&\{011,101\}&\varnothing
+\end{array}
+\]
+The same bound with \(A,B\) exchanged gives \(|A|=|B|=2\). In each possible column some coordinate is constant on \(A\) and has the opposite constant on \(B\). The projections of these families onto the other two coordinates are disjoint by the cross-distance property.
+
+Let \(q\) be the probability of the separating bit taking its \(A\)-value, and \(u,v\) the probabilities of the two projections. Since \(u+v\le1\), even for \(q=0,1\),
+\[
+ \min\{\PP(A),\PP(B)\}\le (1-q)qu+q(1-q)v\le\tfrac14<\beta .
+\]
+Indeed \(\alpha>1/3\) gives \(\beta>7/27>1/4\). This completes the proof.\qend
+
+Lemma~4 contradicts the simultaneous strict inequalities retained in \S4. Thus \(v_3\le\beta\); the rule in \S2 attains equality. This completes Theorem~1.\qend
+
+\newpage
+\sct{6}{Model conventions and verification}
+\lead{Measurability.} The paper introducing the game discusses measurable strategies and then describes players' rules as maps \cite[\S\S1, 2.4]{bht}. The upper bounds proved here for Borel strategies also apply to deterministic local maps for which only the two unanimous events are measurable in the completed product law.
+
+Indeed, if both winning events exceed an alleged upper bound, inner regularity gives compact subsets of each, still exceeding it. For each player the projections of these two compact sets onto that player's incident coordinates must be disjoint: a common projection would prescribe opposite actions at the same input. Playing Heads on the first compact projection and Tails elsewhere therefore defines Borel rules preserving both compact wins. These would contradict the Borel upper bound. This also explains why no endpoint convention for a uniform die affects the result.
+
+\lead{Formal verification.} The accompanying Lean~4.33.1 development uses Mathlib's product measure of independent uniform coordinates on \((0,1]\). A rule is a Borel event on the ambient real roll space invariant under every change outside the incident coordinates. This permits exactly the usual local Borel rules on the cube: projection pulls local events back, while fixing the unused coordinates gives a Borel section. The compact-projection extension just described is a separate mathematical argument.
+
+\begin{itemize}\raggedright
+\setlength{\itemsep}{1pt}
+\item \texttt{Dicey.refutation} gives the canonical five-player, ten-edge instance. \texttt{Dicey.odd} proves strict improvement for every odd size at least five, with both outcome probabilities checked in \texttt{Dicey.outcomes}.
+\item \texttt{Dicey.read\_twice} and \texttt{Dicey.even} prove (2) and optimality of fair pairs.
+\item \texttt{Dicey.reduce\_three}, \texttt{Dicey.cube\_bound} and \texttt{Dicey.triangle\_exact} prove the three-player upper bound and its attainment. The two small cube tests in \texttt{Corners.lean} use kernel reduction over eight points, not a numerical optimizer.
+\end{itemize}
+
+Two exact Python evaluations group the rolls into 16 active cells or into \(2^{10}\) cells after also bisecting every ignored die. A third checks all \(65\,536\) ordered pairs of cube families. The continuous proofs do not rely on samples or external computation.
+
+\lead{Disclosure.} AI assistance was used in developing the arguments, formal proofs, checks and exposition. This is a preprint, not a peer-reviewed publication.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bht} L. Brice, T. A. Henzinger and K. S. Thejaswini.
+Dicey Games: Shared Sources of Randomness in Distributed Systems.
+\emph{LICS 2026}, 23:1--23:26.
+\fref{https://doi.org/10.4230/LIPIcs.LICS.2026.23}{DOI: 10.4230/LIPIcs.LICS.2026.23}.
+Conjecture~36; Conjecture~32 in \fref{https://arxiv.org/abs/2601.18303v2}{arXiv:2601.18303v2}.
+\bibitem{finner} H. Finner.
+A generalization of H\"older's inequality and some probability inequalities.
+\emph{Annals of Probability} 20(4), 1893--1901, 1992.
+\fref{https://doi.org/10.1214/aop/1176989534}{DOI: 10.1214/aop/1176989534}.
+\bibitem{renou} M.-O. Renou, Y. Wang, S. Boreiri, S. Beigi, N. Gisin and N. Brunner.
+Limits on correlations in networks for quantum and no-signaling resources.
+\fref{https://arxiv.org/abs/1901.08287}{arXiv:1901.08287}, 2019.
+\end{thebibliography}
+\endgroup
+\end{document}
